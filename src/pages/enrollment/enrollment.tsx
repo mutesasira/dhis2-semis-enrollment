@@ -1,7 +1,7 @@
 import { useRecoilValue } from 'recoil';
 import React, { useEffect, useState } from "react";
 import { IconDelete24, IconEdit24 } from "@dhis2/ui";
-import { Table, InfoPage, useSchoolCalendarKey } from "dhis2-semis-components";
+import { Table, InfoPage, useSchoolCalendarKey, useBranding } from "dhis2-semis-components";
 import ModalManager from "../../components/modal/saveEnrollment/ModalManager";
 import { TableDataRefetch, Modules, ProgramConfig, D2I18n } from "dhis2-semis-types"
 import useGetSelectedProgram from '../../hooks/config/useGetSelectedKeys';
@@ -15,6 +15,7 @@ export default function EnrollmentsPage({ i18n, baseUrl }: { i18n: D2I18n, baseU
     const { urlParameters, add, remove } = useUrlParams()
     const { program, dataStoreData } = useGetSelectedProgram()
     const schoolCalendar = useSchoolCalendarKey()
+    const branding = useBranding()
     const { academicYear, grade, class: section, school, schoolName, sectionType } = urlParameters
     const [openEditModal, setOpenEditModal] = useState<boolean>(false)
     const [openDeleteModal, setOpenDeleteModal] = useState<boolean>(false)
@@ -24,7 +25,7 @@ export default function EnrollmentsPage({ i18n, baseUrl }: { i18n: D2I18n, baseU
     const [pagination, setPagination] = useState<any>({ page: 1, pageSize: 50, totalPages: 0, totalElements: 0 })
     const { columns } = useHeader({ dataStoreData, programConfigData: program as unknown as ProgramConfig, programStage: "" });
     const { formData } = useBuildForm({ dataStoreData, programData: program, module: Modules.Enrollment, schoolCalendar });
-    const enrollmentFormFields = formFields({ formFieldsData: formData, sectionName: sectionType! })
+    const enrollmentFormFields = formFields({ formFieldsData: formData, sectionName: sectionType!, branding })
     const { getFilters } = useCheckFilters({ filters: (dataStoreData?.filters?.dataElements ?? []) as unknown as any })
 
     const handleOpenModal = (e: Record<string, any>, type: "edit" | "delete",) => {

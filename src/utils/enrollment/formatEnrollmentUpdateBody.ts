@@ -69,13 +69,13 @@ export const enrollmentUpdateBody = ({ formVariablesFields, enrollmentId, enroll
                         program: programId,
                         status: "COMPLETED",
                         enrollment: enrollmentId,
-                        attributes: form.attributes,
                         createdAt: enrollmentDate,
                         occurredAt: enrollmentDate,
                         enrolledAt: enrollmentDate,
                         events: form.events
                     }
                 ],
+                attributes: form.attributes,
                 orgUnit: orgUnitId,
                 trackedEntity: trackedEntityId,
                 trackedEntityType,

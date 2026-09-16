@@ -1,7 +1,7 @@
 export const reducer = (array: any[], values: any) => {
     return array.reduce(function (r, a) {
         r[a.programStage] = (r[a.programStage]) || [];
-        if (a.id && values[a.id]) {
+        if (a.id && values[a.id] !== null && values[a.id] !== undefined && values[a.id] !== "") {
             r[a.programStage].push({ dataElement: a.id, value: values[a.id] });
         }
         else 

@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 import { VariablesTypes } from "dhis2-semis-types";
 import { capitalizeString } from "dhis2-semis-functions";
+import { applyBranding } from "dhis2-semis-components";
 
 const staticForm = () => {
   return {
@@ -47,14 +48,15 @@ const staticForm = () => {
   }
 }
 
-function formFields({ formFieldsData, sectionName }: { formFieldsData: any[], sectionName: string }) {
+function formFields({ formFieldsData, sectionName, branding }: { formFieldsData: any[], sectionName: string, branding?: any }) {
 
   const [enrollmentDetails = [], studentsProfile = [], socioEconomicDetails = []] = formFieldsData;
+  const sectionTitle = applyBranding(capitalizeString(sectionName), branding);
 
   return [
     {
-      name: "Enrollment Details",
-      description: "Details related to the enrollment process",
+      name: applyBranding("Enrollment Details", branding),
+      description: applyBranding("Details related to the enrollment process", branding),
       visible: true,
       fields: [
         staticForm().registeringSchool,
@@ -63,16 +65,16 @@ function formFields({ formFieldsData, sectionName }: { formFieldsData: any[], se
       ]
     },
     {
-      name: `${capitalizeString(sectionName)} Profile`,
-      description: `${capitalizeString(sectionName)} personal details`,
+      name: applyBranding(`${sectionTitle} Profile`, branding),
+      description: applyBranding(`${sectionTitle} personal details`, branding),
       visible: true,
       fields: [
         ...studentsProfile
       ]
     },
     {
-      name: "Socio-economic Details",
-      description: `Details about the ${sectionName} socio-economic status`,
+      name: applyBranding("Socio-economic Details", branding),
+      description: applyBranding(`Details about the ${sectionTitle} socio-economic status`, branding),
       visible: Boolean(socioEconomicDetails.length),
       fields: [
         ...socioEconomicDetails

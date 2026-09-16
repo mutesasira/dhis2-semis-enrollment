@@ -20,7 +20,7 @@ export const enrollmentPostBody = ({ formVariablesFields, programId, orgUnitId, 
     for (const enrollmentData of formVariablesFields) {
         if (enrollmentData?.[0]?.type === "attribute") {
             enrollmentData.forEach((attribute: { id: string }) => {
-                if (values[attribute.id]) {
+                if (values[attribute.id] !== null && values[attribute.id] !== undefined && values[attribute.id] !== "") {
                     form.attributes.push({ attribute: attribute.id, value: values[attribute.id] })
                 }
             });
@@ -61,11 +61,11 @@ export const enrollmentPostBody = ({ formVariablesFields, programId, orgUnitId, 
                         program: programId,
                         status: "COMPLETED",
                         events: form?.events?.filter(event => event.programStage !== undefined),
-                        attributes: form.attributes,
                         occurredAt: enrollmentDate,
                         enrolledAt: enrollmentDate,
                     }
                 ],
+                attributes: form.attributes,
                 orgUnit: orgUnitId,
                 trackedEntityType,
                 ...(trackedEntityId ? { trackedEntity: trackedEntityId } : {})

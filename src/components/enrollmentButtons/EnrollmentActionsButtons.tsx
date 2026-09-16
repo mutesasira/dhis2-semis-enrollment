@@ -6,7 +6,7 @@ import ModalManager from '../modal/saveEnrollment/ModalManager';
 import { useBuildForm, useGetSectionTypeLabel, useUrlParams, useShowAlerts, useCheckFilters } from 'dhis2-semis-functions';
 import { D2I18n, Modules, TableDataRefetch } from 'dhis2-semis-types'
 import { IconAddCircle24, Button, ButtonStrip, IconUserGroup16, IconSearch24 } from "@dhis2/ui";
-import { ModalSearchEnrollmentContent, DataExporter, DataImporter, CustomDropdown as DropdownButton, useSchoolCalendarKey } from 'dhis2-semis-components';
+import { ModalSearchEnrollmentContent, DataExporter, DataImporter, CustomDropdown as DropdownButton, useSchoolCalendarKey, useBranding, applyBranding } from 'dhis2-semis-components';
 import { formFields } from '../../utils/constants/form/enrollmentForm';
 import useGetSelectedKeys from '../../hooks/config/useGetSelectedKeys';
 import { useSetRecoilState } from 'recoil';
@@ -23,6 +23,7 @@ function EnrollmentActionsButtons({ i18n, baseUrl }: { i18n: D2I18n, baseUrl: st
     const { formData } = useBuildForm({ dataStoreData, programData, module: Modules.Enrollment, schoolCalendar });
     const { hide, show } = useShowAlerts()
     const { areAllSelected, getFilters } = useCheckFilters({ filters: (dataStoreData.filters.dataElements ?? []) as unknown as any })
+    const branding = useBranding()
     const filters = [
         academicYear !== null ? `${schoolCalendar?.academicYear}:in:${academicYear}` : null,
         ...getFilters()
@@ -39,16 +40,16 @@ function EnrollmentActionsButtons({ i18n, baseUrl }: { i18n: D2I18n, baseUrl: st
         {
             label: <DataImporter
                 baseURL={baseUrl}
-                label={i18n.t('Enroll new {{section}}', {
+                label={applyBranding(i18n.t('Enroll new {{section}}', {
                     section: `${i18n.t(sectionName)}s`,
-                })}
+                }), branding)}
                 module={Modules.Enrollment}
                 onError={(e: any) => { showAlert(e) }}
                 programConfig={programData!}
                 sectionType={sectionName}
                 selectedSectionDataStore={dataStoreData}
                 updating={false}
-                title={i18n.t("Bulk Enrollment")}
+                title={applyBranding(i18n.t("Bulk Enrollment"), branding)}
                 onClose={() => setRefetch(prev => !prev)}
             />,
             divider: true,
@@ -57,16 +58,16 @@ function EnrollmentActionsButtons({ i18n, baseUrl }: { i18n: D2I18n, baseUrl: st
         {
             label: <DataImporter
                 baseURL={baseUrl}
-                label={i18n.t('Update existing {{section}}', {
+                label={applyBranding(i18n.t('Update existing {{section}}', {
                     section: `${i18n.t(sectionName)}s`,
-                })}
+                }), branding)}
                 module={Modules.Enrollment}
                 onError={(e: any) => { showAlert(e) }}
                 programConfig={programData!}
                 sectionType={sectionName}
                 selectedSectionDataStore={dataStoreData}
                 updating={true}
-                title={i18n.t("Bulk Enrollment Update")}
+                title={applyBranding(i18n.t("Bulk Enrollment Update"), branding)}
                 onClose={() => setRefetch(prev => !prev)}
             />,
             divider: true,
@@ -77,7 +78,7 @@ function EnrollmentActionsButtons({ i18n, baseUrl }: { i18n: D2I18n, baseUrl: st
                 Form={Form}
                 baseURL={baseUrl}
                 eventFilters={filters}
-                label={i18n.t('Export Empty Template')}
+                label={applyBranding(i18n.t('Export Empty Template'), branding)}
                 module={Modules.Enrollment}
                 onError={(e: any) => { showAlert(e) }}
                 programConfig={programData!}
@@ -94,9 +95,9 @@ function EnrollmentActionsButtons({ i18n, baseUrl }: { i18n: D2I18n, baseUrl: st
                 Form={Form}
                 baseURL={baseUrl}
                 eventFilters={filters}
-                label={i18n.t('Export Existing {{section}}', {
+                label={applyBranding(i18n.t('Export Existing {{section}}', {
                     section: `${i18n.t(sectionName)}s`,
-                })}
+                }), branding)}
                 module={Modules.Enrollment}
                 onError={(e: any) => { showAlert(e) }}
                 programConfig={programData!}
@@ -120,9 +121,9 @@ function EnrollmentActionsButtons({ i18n, baseUrl }: { i18n: D2I18n, baseUrl: st
                         }} icon={<IconSearch24 />}>
                             <span className={styles.work_buttons_text}>
                                 {
-                                    i18n.t('Search by {{section}}', {
+                                    applyBranding(i18n.t('Search by {{section}}', {
                                         section: `${i18n.t(sectionName)}s`,
-                                    })
+                                    }), branding)
                                 }
                             </span>
                         </Button>
@@ -135,9 +136,9 @@ function EnrollmentActionsButtons({ i18n, baseUrl }: { i18n: D2I18n, baseUrl: st
                         <Button icon={<IconAddCircle24 />}>
                             <span className={styles.work_buttons_text}>
                                 {
-                                    i18n.t('Enroll {{section}}', {
+                                    applyBranding(i18n.t('Enroll {{section}}', {
                                         section: `${i18n.t(sectionName)}`,
-                                    })
+                                    }), branding)
                                 }
                             </span>
                         </Button>
@@ -147,7 +148,7 @@ function EnrollmentActionsButtons({ i18n, baseUrl }: { i18n: D2I18n, baseUrl: st
                 <Tooltip title={!areAllSelected() ? i18n.t("Please select all filters") : ""}>
                     <span>
                         <DropdownButton
-                            name={<span className={styles.work_buttons_text}>{i18n.t("Bulk enrollment")}</span> as unknown as string}
+                            name={<span className={styles.work_buttons_text}>{applyBranding(i18n.t("Bulk enrollment"), branding)}</span> as unknown as string}
                             disabled={!!(orgUnit == undefined || !areAllSelected() || academicYear == undefined)}
                             icon={<IconUserGroup16 />}
                             options={enrollmentOptions}
@@ -165,7 +166,7 @@ function EnrollmentActionsButtons({ i18n, baseUrl }: { i18n: D2I18n, baseUrl: st
                 formVariablesFields={formData}
                 initialValues={formInitialValues}
                 setFormInitialValues={setFormInitialValues}
-                formFields={formFields({ formFieldsData: formData, sectionName: sectionName! })}
+                formFields={formFields({ formFieldsData: formData, sectionName: sectionName!, branding })}
             />}
 
             {openSearchEnrollment &&
